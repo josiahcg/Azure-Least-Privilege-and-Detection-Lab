@@ -31,14 +31,14 @@ It leaves out `blobs/write` and `blobs/delete`, with the aim of preventing earli
 
 | Test | Engineer expected | Engineer actual | Auditor expected | Auditor actual |
 |---|---|---|---|---|
-| Open a file in `designs` | Allowed | | Allowed | |
-| Upload a new file to `designs` | Allowed | | Denied | |
-| Overwrite a file in `designs` | Denied | | Denied | |
-| Delete a file in `designs` | Denied | | Denied | |
-| List files in `test-results` | Denied | | Allowed | |
-| Open a file in `test-results` | Denied | | Allowed | |
-| Upload to `test-results` | Denied | | Denied | |
-| Delete in `test-results` | Denied | | Denied | |
+| Open a file in `designs` | Allowed | Denied | Allowed | Allowed |
+| Upload a new file to `designs` | Allowed | Allowed | Denied | Denied |
+| Overwrite a file in `designs` | Denied | Denied | Denied | Denied |
+| Delete a file in `designs` | Denied | Denied | Denied | Denied |
+| List files in `test-results` | Denied | Denied  | Allowed | Allowed |
+| Open a file in `test-results` | Denied | Denied | Allowed | Allowed |
+| Upload to `test-results` | Denied | Denied | Denied | Denied |
+| Delete in `test-results` | Denied | Denied | Denied | Denied |
 
 ### Troubleshooting and refinements
 **Issue:** The engineer could not list files in `designs`, despite using Microsoft Entra authentication.
@@ -46,6 +46,13 @@ It leaves out `blobs/write` and `blobs/delete`, with the aim of preventing earli
 **Changes:** I had assigned the data roles at resource group level, which was broader than needed. I moved the engineer's role to the `designs` container and the auditor's role to the storage account. I also corrected an extra `/` in the custom role's assignable scope.
 
 **Result:** The engineer can now access `designs`. I did not isolate which change, or delay in permissions applying, caused the issue.
+
+### Observation: different denial errors
+Both users were blocked from overwriting `sample-design.txt`, but with different errors:
+
+- **Engineer:** `Unauthorized Blob Overwrite`. The custom role allows adding new files, but not replacing existing ones.
+- **Auditor:** `Authorization Permission Mismatch`. The Storage Blob Data Reader role does not permit writing files.
+
 
 
 
