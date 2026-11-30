@@ -3,7 +3,7 @@
         "roleName": "Engineer Design Contributor",
         "description": "Allows design engineers to read and add files, but not overwrite or delete them",
       "assignableScopes": [
-            "/subscriptions/51136fb8-06e4-4f2f-9a2a-a123616e9204/resourceGroups/least-privilege-rg-lab"
+            "/subscriptions/<subscription-id>/resourceGroups/least-privilege-rg-lab"
         ],
         "permissions": [
             {
