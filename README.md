@@ -15,7 +15,7 @@ Protect an engineering firm's files in Azure Blob Storage by giving each role on
 | User | Group | Role | Scope |
 |---|---|---|---|
 | eng-jane (design engineer) | engineer-group | Reader | Storage account |
-| eng-jane (design engineer) | engineer-group | [Engineer Design Contributor](roles/EngineerDesignContributor.json) (custom) | `designs` container |
+| eng-jane (design engineer) | engineer-group | [Engineer Design Contributor](roles/EngineerDesignContributor.json)| `designs` container |
 | audit-john (quality auditor) | audit-group | Reader | Storage account |
 | audit-john (quality auditor) | audit-group | Storage Blob Data Reader | Storage account |
 
