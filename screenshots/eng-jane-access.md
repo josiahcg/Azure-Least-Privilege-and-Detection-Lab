@@ -1,4 +1,4 @@
-Open a file in `designs': 
+Open a file in `designs`: 
 
 Upload a new file to `designs`:
 
