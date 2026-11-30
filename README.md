@@ -45,7 +45,7 @@ It leaves out `blobs/write` and `blobs/delete`, with the aim of preventing earli
 
 **Changes:** I had assigned the data roles at resource group level, which was broader than needed. I moved the engineer's role to the `designs` container and the auditor's role to the storage account. I also corrected an extra `/` in the custom role's assignable scope.
 
-**Result:** The engineer can now access `designs`, which is shown in the [
+**Result:** The engineer can now access `designs`, which is shown in the [screenshots.](screenshots/eng-jane-access.md)
 
 ### Observation: different denial errors
 Both users were blocked from overwriting `sample-design.txt`, but with different errors:
