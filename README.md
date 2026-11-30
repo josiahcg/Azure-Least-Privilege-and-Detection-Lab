@@ -5,7 +5,7 @@ Protect an engineering firm's files in Azure Blob Storage by giving each role on
 
 ## Part 1: Least privilege access
 
-## Setup
+### Setup
 - One resource group (`least-privilege-rg-lab`) containing one storage account (`jcglab2`) in UK South.
 - Two containers, `designs` and `test-results`, each with a dummy text file.
 - Anonymous blob access and storage account key access disabled.
@@ -31,7 +31,7 @@ It leaves out `blobs/write` and `blobs/delete`, with the aim of preventing earli
 
 | Test | Engineer expected | Engineer actual | Auditor expected | Auditor actual |
 |---|---|---|---|---|
-| Open a file in `designs` | Allowed | Denied | Allowed | Allowed |
+| Open a file in `designs` | Allowed | Denied initially, allowed after fix | Allowed | Allowed |
 | Upload a new file to `designs` | Allowed | Allowed | Denied | Denied |
 | Overwrite a file in `designs` | Denied | Denied | Denied | Denied |
 | Delete a file in `designs` | Denied | Denied | Denied | Denied |
@@ -39,6 +39,12 @@ It leaves out `blobs/write` and `blobs/delete`, with the aim of preventing earli
 | Open a file in `test-results` | Denied | Denied | Allowed | Allowed |
 | Upload to `test-results` | Denied | Denied | Denied | Denied |
 | Delete in `test-results` | Denied | Denied | Denied | Denied |
+
+### Evidence
+### Evidence
+- [Engineer screenshots](screenshots/eng-jane-access.md)
+- [Auditor screenshots](screenshots/audit-john-access.md)
+
 
 ### Troubleshooting and refinements
 **Issue:** The engineer could not list files in `designs`, despite using Microsoft Entra authentication.
