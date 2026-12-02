@@ -40,7 +40,7 @@ It leaves out `blobs/write` and `blobs/delete`, with the aim of preventing earli
 | Upload to `test-results` | Denied | Denied | Denied | Denied |
 | Delete in `test-results` | Denied | Denied | Denied | Denied |
 
-### Evidence
+
 ### Evidence
 - [Engineer screenshots](screenshots/eng-jane-access.md)
 - [Auditor screenshots](screenshots/audit-john-access.md)
@@ -60,7 +60,7 @@ Both users were blocked from overwriting `sample-design.txt`, but with different
 - **Auditor:** `Authorization Permission Mismatch`. The Storage Blob Data Reader role does not permit writing files.
 
 
-
-
 ## Comparison with my AWS lab
 In my [AWS lab](https://github.com/josiahcg/aws-iam-least-privilege-lab), `s3:PutObject` let the developer both upload and overwrite files. This custom role separates adding a file (`add/action`) from replacing it (`write`).
+
+part 2;
