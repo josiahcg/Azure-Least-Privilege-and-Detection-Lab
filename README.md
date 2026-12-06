@@ -63,4 +63,33 @@ Both users were blocked from overwriting `sample-design.txt`, but with different
 ## Comparison with my AWS lab
 In my [AWS lab](https://github.com/josiahcg/aws-iam-least-privilege-lab), `s3:PutObject` let the developer both upload and overwrite files. This custom role separates adding a file (`add/action`) from replacing it (`write`).
 
-part 2;
+## Part 2: Detection and monitoring
+
+### Goal
+Log activity on the storage account, make sure only the right people can read those logs, then detect and alert on denied requests.
+
+
+### Setup
+- Registered the `Microsoft.Insights` resource provider on the subscription. Logs and diagnostic settings failed until this was done.
+- Created a Log Analytics workspace, `least-privilege-rg-log-analytics-workspace`, in the `least-privilege-rg-lab` resource group.
+- Added a diagnostic setting on the storage account's **blob** service, sending `StorageRead`, `StorageWrite` and `StorageDelete` to the workspace.
+
+### Refinement: log access gap
+**Issue:** With the workspace in "Use resource or workspace permissions" mode, anyone with `Reader` on the storage account could also read its logs. `eng-jane` could see requests, including denied ones and the caller IP addresses.
+
+**Fix:** I changed the workspace's access control mode to **Require workspace permissions**, so log access depends on roles on the workspace only.
+
+**Result:** After the change, the same query returned no results for `eng-jane`. It still returned rows for the admin account, which confirms the logs were still being collected and that the engineer was blocked.
+
+**Evidence:** [Log access screenshots](screenshots/log-access.md)
+
+| Check | User | Result |
+|---|---|---|
+| Before the change | `eng-jane` | Could read storage logs |
+| Control | Admin | Query returned rows |
+| After the change | `eng-jane` | No results |
+
+### Observation: portal activity in the logs
+Some denied requests in the logs, such as `GetBlobTags` and `GetUserDelegationKey`, came from the Azure portal's own background calls, not from a deliberate test. When counting denied requests for alerting, I need to remember that the portal can add its own denied entries.
+
+
