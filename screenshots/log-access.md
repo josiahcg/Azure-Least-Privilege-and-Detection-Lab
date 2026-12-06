@@ -8,5 +8,6 @@ The admin also has access to the workspace logs:
 
 
 After enabling 'require workspace permission' on the admin account, 'eng-jane' can no longer see any logs:
-<img width="959" height="471" alt="Screenshot 2026-12-06 193010" src="https://github.com/user-attachments/assets/99addb8b-845b-4c94-8701-288e049090b0" />
+<img width="959" height="445" alt="Screenshot 2026-12-06 204436" src="https://github.com/user-attachments/assets/8bab2821-f8a6-4b90-bad3-bce81de5af20" />
+
 
