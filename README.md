@@ -89,7 +89,42 @@ Log activity on the storage account, make sure only the right people can read th
 | Control | Admin | Query returned rows |
 | After the change | `eng-jane` | No results |
 
-### Observation: portal activity in the logs
-Some denied requests in the logs, such as `GetBlobTags` and `GetUserDelegationKey`, came from the Azure portal's own background calls, not from a deliberate test. When counting denied requests for alerting, I need to remember that the portal can add its own denied entries.
 
+### Detection and alerting
+I created a log search alert rule, `alert-repeated-denied-requests`, on the Log Analytics workspace. It emails me when one user has three or more denied storage requests.
 
+```kusto
+StorageBlobLogs
+| where StatusCode == "403"
+| summarize Denied = count() by RequesterObjectId
+| where Denied >= 3
+```
+
+| Setting | Value |
+|---|---|
+| Measure | Table rows |
+| Threshold | Greater than 0 |
+| Aggregation granularity | 5 minutes |
+| Frequency of evaluation | 5 minutes |
+| Severity | 2 (Warning) |
+| Action | Email through the action group `ag-denied-requests` |
+
+**Test:** As `eng-jane`, I tried to delete a file in `designs` several times. The logs recorded four denied `DeleteBlob` requests within about seven seconds. The alert fired about three minutes after the first attempt and sent an email.
+
+**Evidence:** [Alert screenshots](screenshots/alert-evidence.md)
+
+| Step | Result |
+|---|---|
+| Denied delete attempts by `eng-jane` | Recorded in the logs |
+| Alert rule evaluated | Fired |
+| Email notification | Received |
+
+## Conclusion
+In this lab I secured an engineering firm's design files in Azure using least privilege. I built a custom role that lets an engineer read and add files but not overwrite or delete them, and gave an auditor read-only access. I then logged storage activity to a Log Analytics workspace, restricted who could read those logs, gave a security analyst access to the logs only, and set up an email alert for repeated denied requests.
+
+Testing found problems I had to fix: roles assigned too broadly, an engineer who could read the logs through a `Reader` role, and delays after role changes. The main lesson was to assign access at the narrowest scope, and to test each user's access rather than assume it.
+
+With more time, I would:
+
+- Test the analyst's access before and after each change.
+- Deploy the lab with Terraform so it can be rebuilt and cleaned up easily.
