@@ -111,7 +111,7 @@ I assigned it to `security-analyst-group` on the Log Analytics workspace only. T
 | Query denied requests (`StatusCode == "403"`, last 7 days) | Allowed, returned the `DeleteBlob`, `GetBlobTags` and `GetUserDelegationKey` denials from earlier testing |
 
 **Issue 1: role assigned too broadly**
-I first assigned the role on the resource group, which was broader than needed. I removed it and assigned it on the workspace only. I did not test the analyst's access with the resource group assignment in place.
+I first assigned the role on the resource group, which was broader than needed, then removed it and assigned it on the workspace only. I did not test the analyst's access with the resource group assignment in place.
 
 **Issue 2: could not run queries straight after assignment**
 Soon after assigning the role, `sec-james` could open the workspace but the **Logs** page showed "You don't have access". It worked after I waited and signed in again. I did not change the role, so I believe the cause was the assignment taking time to apply, but I did not confirm this.
@@ -147,7 +147,7 @@ StorageBlobLogs
 
 **Test:** As `eng-jane`, I tried to delete a file in `designs` several times. The logs recorded four denied `DeleteBlob` requests within about seven seconds. The alert fired about three minutes after the first attempt and sent an email.
 
-**Evidence:** [Alert screenshots](screenshots/alert-evidence.md)
+**Evidence:** [Alert screenshots](screenshots/alerts.md)
 
 | Step | Result |
 |---|---|
