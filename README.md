@@ -89,7 +89,43 @@ Log activity on the storage account, make sure only the right people can read th
 | Control | Admin | Query returned rows |
 | After the change | `eng-jane` | No results |
 
+### Security analyst
 
+**What a security analyst needs:** A security analyst watches for suspicious activity, so they needs to read the storage logs and see which requests were denied. She does not need to open or change the storage account.
+
+**Setup:** I created a custom role, [Lab Storage Log Reader](roles/LabStorageLogReader.json), with three permissions:
+
+- `workspaces/read`: find and open the workspace.
+- `workspaces/query/read`: run queries.
+- `workspaces/query/StorageBlobLogs/read`: read the storage blob logs table.
+
+I assigned it to `security-analyst-group` on the Log Analytics workspace only. The group's member is `sec-james`.
+
+**Test results**
+
+| Test | Result |
+|---|---|
+| Open the storage account `jcglab2` | Denied (error 401, no permission for `Microsoft.Storage/storageAccounts/read`) |
+| Find the workspace under **Log Analytics workspaces** | Allowed |
+| Run a query in the workspace | Allowed, after the delay described below |
+| Query denied requests (`StatusCode == "403"`, last 7 days) | Allowed, returned the `DeleteBlob`, `GetBlobTags` and `GetUserDelegationKey` denials from earlier testing |
+
+**Issue 1: role assigned too broadly**
+I first assigned the role on the resource group, which was broader than needed. I removed it and assigned it on the workspace only. I did not test the analyst's access with the resource group assignment in place.
+
+**Issue 2: could not run queries straight after assignment**
+Soon after assigning the role, `sec-james` could open the workspace but the **Logs** page showed "You don't have access". It worked after I waited and signed in again. I did not change the role, so I believe the cause was the assignment taking time to apply, but I did not confirm this.
+
+**Evidence:** [Analyst screenshots](screenshots/analyst-access.md)
+
+**Denied-requests query**
+```kusto
+StorageBlobLogs
+| where TimeGenerated > ago(7d)
+| where StatusCode == "403"
+| project TimeGenerated, RequesterUpn, RequesterObjectId, OperationName, StatusText, Uri, CallerIpAddress
+| order by TimeGenerated desc
+```
 ### Detection and alerting
 I created a log search alert rule, `alert-repeated-denied-requests`, on the Log Analytics workspace. It emails me when one user has three or more denied storage requests.
 
