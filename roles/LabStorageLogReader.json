@@ -1,0 +1,21 @@
+{
+    "properties": {
+        "roleName": "Lab Storage Log Reader",
+        "description": "Query blob storage logs only",
+        "assignableScopes": [
+            "/subscriptions/<subscription-id>/resourceGroups/least-privilege-rg-lab"
+        ],
+        "permissions": [
+            {
+                "actions": [
+                    "Microsoft.OperationalInsights/workspaces/read",
+                    "Microsoft.OperationalInsights/workspaces/query/read",
+                    "Microsoft.OperationalInsights/workspaces/query/StorageBlobLogs/read"
+                ],
+                "notActions": [],
+                "dataActions": [],
+                "notDataActions": []
+            }
+        ]
+    }
+}
