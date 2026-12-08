@@ -91,7 +91,7 @@ Log activity on the storage account, make sure only the right people can read th
 
 ### Security analyst
 
-**What a security analyst needs:** A security analyst watches for suspicious activity, so they need to read the storage logs and see which requests were denied. They does not need to open or change the storage account.
+**What a security analyst needs:** A security analyst watches for suspicious activity, so they need to read the storage logs and see which requests were denied. They do not need to open or change the storage account.
 
 **Setup:** I created a custom role, [Lab Storage Log Reader](roles/LabStorageLogReader.json), with three permissions:
 
